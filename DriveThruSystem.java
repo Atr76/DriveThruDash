@@ -51,6 +51,9 @@ public class DriveThruSystem {
         if(items == null || items.isEmpty()) {
             throw new IllegalArgumentException("Items cannot be null or empty");
         }
+        if(items.size() > 7) {
+            throw new IllegalArgumentException("Cannot order more than 7 items");
+        }
         if(!carQueue.contains(new Car(carId))) {
             throw new NoSuchElementException("Car with ID " + carId + " not found");
         }
