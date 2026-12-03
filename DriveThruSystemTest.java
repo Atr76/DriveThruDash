@@ -104,6 +104,14 @@ public class DriveThruSystemTest {
         driveThruSystem.addCar(car2);
         assertThrows(IllegalStateException.class, () -> driveThruSystem.createOrder("CAR456", List.of("Burger")));
     }
+
+    @Test
+    public void testCreateOrderwithmorethan7items() {
+        driveThruSystem = new DriveThruSystem();
+        Car car = new Car("CAR123");
+        driveThruSystem.addCar(car);
+        assertThrows(IllegalArgumentException.class, () -> driveThruSystem.createOrder("CAR123", List.of("Burger", "Fries", "Burger", "Fries", "Burger", "Fries", "Burger", "Fries")));
+    }
     /**
      * Tests the getTicketSnapshot method of the DriveThruSystem class.
      */
@@ -159,6 +167,9 @@ public class DriveThruSystemTest {
         ticket.markAsPrepared();
         assertThrows(IllegalStateException.class, () -> ticket.markAsPrepared());
     }
+    /**
+     * Tests canceling an order removes the car and ticket.
+     */
     @Test
     public void testCancelOrderRemovesCarAndTicket() {
         DriveThruSystem s = new DriveThruSystem();
@@ -170,13 +181,17 @@ public class DriveThruSystemTest {
         assertEquals("C2", s.getCarSnapshot().get(0).getCarId());
         assertEquals(0, s.getTicketSnapshot().size());
     }
-
+    /**
+     * Tests canceling an unknown car throws an exception.
+     */
     @Test
     public void testCancelUnknownCarThrows() {
         DriveThruSystem s = new DriveThruSystem();
         assertThrows(NoSuchElementException.class, () -> s.cancelOrder("NOPE"));
     }
-
+    /**
+     * Tests canceling a paid order throws an exception.
+     */
     @Test
     public void testCancelPreparedOrderThrows() {
         DriveThruSystem s = new DriveThruSystem();
