@@ -199,4 +199,25 @@ class DriveThruViewTest {
         assertTrue(o.contains("Window 2: car 2\nNo ticket\n"));
         assertTrue(o.contains("Waiting to order: 2\n"));
     }
+    @Test
+    void cancelFrontCarWithTicketUpdatesWindowsAndQueues() {
+        DriveThruSystem system = new DriveThruSystem();
+        DriveThruController controller = new DriveThruController(system, view);
+        controller.addCar("A");
+        controller.addCar("B");
+        controller.enterOrder("A", List.of("Burger"));
+        controller.enterOrder("B", List.of("Fries"));
+        captured.reset();
+
+        controller.cancelOrder("A");
+
+        String o = out();
+        assertTrue(o.startsWith("Cancelled car A\n"));
+        assertTrue(o.contains("Window 1: No cars waiting to order\n"));
+        assertTrue(o.contains("Window 2: car B\npaid: false prepared: false\n"));
+        assertTrue(o.contains("~~~~~ Car queue (1) ~~~~~\n1. car B (ticket 2)\n"));
+        assertTrue(o.contains("~~~~~ Ticket queue (1) ~~~~~\n1. ticket 2 | paid: false prepared: false\n"));
+        assertFalse(o.contains("car A ("));
+        assertFalse(o.contains("ticket 1"));
+    }
 }

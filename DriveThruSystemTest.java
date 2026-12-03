@@ -193,17 +193,16 @@ public class DriveThruSystemTest {
         assertEquals(1, s.getCarSnapshot().size());
     }
     /**
-     * Tests that creating an order for a car not at the front of the queue throws an exception.
+     * Tests that creating an order for a car that is not the first car without a ticket throws an exception.
      */
-    @Test 
-    public void testCreateOrderWithCarNotAtFrontOfQueueThrowsException() {
+    @Test
+    public void testCreateOrderWithCarNotFirstWithoutTicketThrowsException() {
         driveThruSystem = new DriveThruSystem();
         Car car1 = new Car("CAR123");
         Car car2 = new Car("CAR456");
         driveThruSystem.addCar(car1);
         driveThruSystem.addCar(car2);
-        driveThruSystem.createOrder("CAR123", List.of("Burger"));
-        assertThrows(IllegalStateException.class, () -> driveThruSystem.createOrder("CAR456", List.of("Fries")));
+        assertThrows(IllegalStateException.class,
+            () -> driveThruSystem.createOrder("CAR456", List.of("Fries")));
     }
-
 }
