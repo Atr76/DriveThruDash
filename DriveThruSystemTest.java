@@ -92,19 +92,9 @@ public class DriveThruSystemTest {
         driveThruSystem.addCar(car);
         assertThrows(IllegalArgumentException.class, () -> driveThruSystem.createOrder("CAR123", List.of("Pizza")));
     }
-    /**
-     * Tests that creating an order for a car not at the front of the queue throws an exception.
+/**
+     * Tests that creating an order with more than 7 items throws an exception.
      */
-    @Test 
-    public void testCreateOrderWithCarNotAtFrontOfQueueThrowsException() {
-        driveThruSystem = new DriveThruSystem();
-        Car car = new Car("CAR123");
-        Car car2 = new Car("CAR456");
-        driveThruSystem.addCar(car);
-        driveThruSystem.addCar(car2);
-        assertThrows(IllegalStateException.class, () -> driveThruSystem.createOrder("CAR456", List.of("Burger")));
-    }
-
     @Test
     public void testCreateOrderwithmorethan7items() {
         driveThruSystem = new DriveThruSystem();
@@ -201,6 +191,19 @@ public class DriveThruSystemTest {
         s.markPrepared(1);
         assertThrows(IllegalStateException.class, () -> s.cancelOrder("C1"));
         assertEquals(1, s.getCarSnapshot().size());
+    }
+    /**
+     * Tests that creating an order for a car not at the front of the queue throws an exception.
+     */
+    @Test 
+    public void testCreateOrderWithCarNotAtFrontOfQueueThrowsException() {
+        driveThruSystem = new DriveThruSystem();
+        Car car1 = new Car("CAR123");
+        Car car2 = new Car("CAR456");
+        driveThruSystem.addCar(car1);
+        driveThruSystem.addCar(car2);
+        driveThruSystem.createOrder("CAR123", List.of("Burger"));
+        assertThrows(IllegalStateException.class, () -> driveThruSystem.createOrder("CAR456", List.of("Fries")));
     }
 
 }

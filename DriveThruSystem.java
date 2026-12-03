@@ -22,6 +22,12 @@ public class DriveThruSystem {
         menu.add("Burger");
         menu.add("Fries");
         menu.add("Soda");
+        menu.add("Water");
+        menu.add("Milkshake");
+        menu.add("Salad");
+        menu.add("Chicken");
+        menu.add("Sundae");
+        menu.add("Wrap");
     }
     /**
      * Adds a car to the drive-thru queue.
@@ -36,6 +42,15 @@ public class DriveThruSystem {
             throw new IllegalArgumentException("Car with ID " + car.getCarId() + " already exists");
         }
         carQueue.enqueue(car);
+    }
+
+    private Car getFirstCarWithoutTicket() {
+        for (Car car : carQueue.toList()) {
+            if (car.getTicketId() == null) {
+                return car;
+            }
+        }
+        return null;
     }
 
     /**
@@ -54,14 +69,16 @@ public class DriveThruSystem {
         if(items.size() > 7) {
             throw new IllegalArgumentException("Cannot order more than 7 items");
         }
-        if(!carQueue.contains(new Car(carId))) {
+        Car car = findCar(carId);
+        if(car == null) {
             throw new NoSuchElementException("Car with ID " + carId + " not found");
         }
         if(foodTicketQueue.contains(new FoodTicket(nextTicketId, items))) {
             throw new IllegalArgumentException("FoodTicket with ID " + nextTicketId + " already exists");
         }
-        if (!carId.equals(carQueue.peek().getCarId())) {
-            throw new IllegalStateException("Car with ID " + carId + " is not at the front of the queue");
+        Car firstCarWithoutTicket = getFirstCarWithoutTicket();
+        if (firstCarWithoutTicket != null && !carId.equals(firstCarWithoutTicket.getCarId())) {
+            throw new IllegalStateException("Car with ID " + carId + " is not the first car without a ticket");
         }
         for(int i = 0; i < items.size(); i++) {
             if(!menu.contains(items.get(i))) {
@@ -70,7 +87,6 @@ public class DriveThruSystem {
         }
         FoodTicket foodTicket = new FoodTicket(nextTicketId, items);
         foodTicket.setTicketId(nextTicketId);
-        Car car = findCar(carId);
         car.setTicketId(nextTicketId);
         foodTicketQueue.enqueue(foodTicket);
         nextTicketId++;
