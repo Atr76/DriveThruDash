@@ -78,51 +78,21 @@ No. `DriveThruView` is unchanged and learned nothing new about the model, becaus
 
 ---
 
-## Next Steps
-
-### What is left for the final build (in order)
-
-1. **Fix `createOrder`:** allow the first car without a ticket to order, and enforce the 7-item cap.
-2. **Fix empty delivery:** catch `NoSuchElementException` in `deliver()` so it shows the same friendly error as an unready order, and update `testDeliverEmptyQueue`.
-3. **Final check:** run the full test suite and the demo flow end to end, and rehearse the demo against the 3-minute plan below.
-
-### Stretch goals
-
-- **Committing to:** none beyond the list above. The D3 stretch goal (showing the full queues below the Window 1 and Window 2 status) is already done in `DriveThruView.render` and covered by `DriveThruViewTest`.
-- **Dropping:** a graphical UI. We stay CLI-only to focus on the change feature and test coverage.
-
-### 3-minute demo plan
-
-| Time | Step | Commands |
-|---|---|---|
-| 0:00–0:20 | Intro: MVC layout and where `cancel` fits | (slide) |
-| 0:20–0:50 | Add three cars; show queues | `add C101`, `add C102`, `add C103` |
-| 0:50–1:20 | First car orders; show Window 1 and Window 2 | `order C101 Burger Fries` |
-| 1:20–1:55 | **New feature:** a waiting car drives off; queues update | `cancel C102` |
-| 1:55–2:15 | Bad input survives | `cancel C999`, `order C103 Burger`, `pay abc` |
-| 2:15–2:45 | Finish the first order | `pay 1`, `prep 1`, `deliver` |
-| 2:45–3:00 | Show passing tests and quit | `quit` |
-
-### Who does what
-
-| Remaining item | Owner |
-|---|---|
-| `createOrder` fixes (first car without a ticket, 7-item cap) | Aaron |
-| Empty-delivery fix in `DriveThruController` and its test update | Golden |
-| End-to-end run, demo script and timing, final README check | Julia |
-| Confirm the view after cancel (removed cars and tickets disappear) and add a view test | Cassidy |
-
 ## Attribution
 
 | Class | Name | Contribution Details |
 |---|---|---|
 | DriveThruView | Cassidy | Drafted the new functions on my own. Then I used GenAI to find any inconsistencies with the draft and asked for design suggestions. Then I fixed a bug and had GenAI check over it again. |
 | DriveThruViewTest | Cassidy | I had GenAI draft edge case tests, and then I used only the necessary ones once I reviewed the GenAI output. |
-| DriveThruSystem | Aaron |Add edge cases to catch bad input. And fix errors within the code.|
-| DriveThruSystemTest | Aaron | Tested all methods and edge cases in the DriveThruSystem and fixed any errors in DriveThruSystem that I found inside the code. Used VS Code Copilot to help write the test. |
+| DriveThruSystem | Aaron |Add edge cases to catch bad input. And fix errors within the code. Added a 7 item limit to the create order function, and changed it to allow the first car without a ticket in the queue to order not just the first car.|
+| DriveThruSystemTest | Aaron | Tested all methods and edge cases in the DriveThruSystem and fixed any errors in DriveThruSystem that I found inside the code. Used VS Code Copilot to help write the test. Add tests for the new 7 item limit and to check that only the first car without a ticket and order. |
 | DriveThruQueue<T> | Aaron | Added the remove method. |
 | DriveThruQueueTest | Aaron | Tested all methods and edge cases in the DriveThruQueue and fixed any errors in DriveThruQueue. Used VS Code Copilot to help write the test.  Edited errors found in classes.|
 | FoodTicket + Car | Aaron | Fixed errors within the car method. |
 | FoodTicket + Car tests | Aaron | Tested all methods and edge cases in each class. Used VS Code Copilot to help write the test. |
 | DriveThruControllerTest | Golden | Used AI to generate an initial draft of the tests, then reviewed and revised them by myself. |
 | ImputHandler | Julia | Implemented the InputHandler class (readInput, command tokenization, input-layer validation, and InputStream testing constructor) with GenAI assistance to adhere to strict MVC boundaries, and authored the Reflection and Next Steps sections of the README.md |
+
+---
+## GenAI 
+We used GenAI to help with testing by generating more tests for edge cases. Also to make sure the slides answer the questions that were asked.
